@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Chatbot</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: rgba(0,0,0,0.3);
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 20px;
+}
+
+#chatbox {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 70%;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 15px;
+}
+
+.user {
+  background: #00e676;
+  margin-left: auto;
+}
+
+.bot {
+  background: white;
+}
+
+#inputArea {
+  display: flex;
+  padding: 10px;
+  background: rgba(0,0,0,0.2);
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+}
+
+button {
+  margin-left: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background: #00e676;
+  cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🤖 My Chatbot</header>
+
+<div id="chatbox"></div>
+
+<div id="inputArea">
+  <input id="userInput" placeholder="Type a message...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("userInput");
+  let text = input.value.trim();
+  if (text === "") return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  let reply = getReply(text);
+  addMessage(reply, "bot");
+}
+
+function addMessage(text, type) {
+  let chatbox = document.getElementById("chatbox");
+  let msg = document.createElement("div");
+  msg.className = "message " + type;
+  msg.innerText = text;
+  chatbox.appendChild(msg);
+  chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function getReply(input) {
+  input = input.toLowerCase();
+
+  if (input.includes("hi") || input.includes("hello"))
+    return "Hello 👋";
+
+  if (input.includes("name"))
+    return "I am your chatbot 😎";
+
+  if (input.includes("time"))
+    return "Time: " + new Date().toLocaleTimeString();
+
+  if (input.includes("bye"))
+    return "Goodbye 👋";
+
+  return "I don't understand 🤔";
+}
+</script>
+
+</body>
+</html>
